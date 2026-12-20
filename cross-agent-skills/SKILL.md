@@ -30,7 +30,7 @@ Magpie (`~/.config/magpie`, `magpie library` CLI) is the distribution hub:
 - Standard layout `<skill-name>/SKILL.md`; compatible with `npx skills` (validated with `npx skills add ~/workspace/skills --list`).
 - Magpie bootstrap: `bash scripts/install-skills.sh` (alias `scripts/install-all.sh`) picks repo skills and agents, then installs into the Library via `hand-over`, `skill agents` and `sync`; `--list` shows repo vs Library state, `--dry-run` previews.
 - Standalone install: `npx skills add git@github.com:Hwacc/skills.git -g` (use SSH URL for private repo); `--list` to inspect; `--skill <name>` / `-a <agent>` to filter.
-- Legacy bootstrap scripts (`compile-claude-md.sh`, `compile-cursor-skills.sh`, `scripts/install-all.sh`, `hermes-soul-merge.sh`) remain for pre-Magpie setups; they are not the primary path on this Mac.
+- `scripts/install-skills.sh` / `scripts/install-all.sh` install selected repo skills into the Magpie Library and tick agents. Pre-Magpie bootstrap scripts (`compile-*.sh`, `hermes-soul-merge.sh`) were removed on 2026-12-20; use Magpie instead.
 
 ## Pitfalls
 

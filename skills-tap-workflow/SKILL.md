@@ -25,12 +25,7 @@ Hwacc/skills/
 ├── skills-tap-workflow/
 ├── vault-note/
 ├── scripts/install-all.sh        # Magpie bootstrap (delegates to install-skills.sh)
-├── scripts/install-skills.sh     # choose skills + agents, install into Magpie Library
-├── compile-claude-md.sh          # legacy (pre-Magpie Claude Code)
-├── compile-cursor-skills.sh      # legacy (pre-Magpie Cursor)
-├── hermes-soul-merge.sh          # legacy (Hermes)
-├── HERMES-SOUL.md                # legacy
-└── CLAUDE.md                     # legacy
+└── scripts/install-skills.sh     # choose skills + agents, install into Magpie Library
 ```
 
 Each skill is `<skill-name>/SKILL.md` with frontmatter `name` (matches directory) and `description`.
@@ -69,9 +64,9 @@ bash scripts/install-skills.sh --all --agents all --dry-run   # preview
 
 `--agents all` maps every agent detected by `magpie ls`; known ids: `claude copilot cursor dsh grok pi zed`. `MAGPIE=/path/to/magpie` overrides CLI lookup.
 
-## Legacy (only without Magpie)
+## Without Magpie
 
-- Hermes tap: `hermes skills tap add Hwacc/skills && hermes skills update`; `bash hermes-soul-merge.sh`.
-- Claude Code: `bash compile-claude-md.sh`; Cursor: `bash compile-cursor-rules.sh && bash compile-cursor-skills.sh`.
-- New machine without Magpie: clone the repo, then `npx skills add git@github.com:Hwacc/skills.git -g` (SSH URL for a private repo).
-- `npx skills add ~/workspace/skills --list` still validates SKILL.md discovery.
+Pre-Magpie bootstrap scripts were removed on 2026-12-20; use Magpie on every machine.
+If a machine truly has no Magpie, install skills natively with
+`npx skills add git@github.com:Hwacc/skills.git -g` (SSH URL for a private repo).
+`npx skills add ~/workspace/skills --list` still validates SKILL.md discovery.

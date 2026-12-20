@@ -18,14 +18,14 @@ triggers:
 
 ## Skill Lifecycle
 
-After creating or modifying a skill (with `skill_manage` or by writing to the skills repo):
+After creating or modifying a skill (Hermes is retired; the active distribution is Magpie Library):
 
-1. Ensure the skill has `triggers:` in its frontmatter
-2. Update `HERMES-SOUL.md` trigger table in the repo, commit and push
-3. Run `bash hermes-soul-merge.sh` to sync the updated SOUL.md to local
-4. Run `hermes skills update` to pull the new/updated skill from the tap
+1. Ensure the skill has `name` + `description` (and optional `triggers:`) in its frontmatter
+2. Commit and push to `Hwacc/skills`
+3. Install/update it into the Magpie Library: `bash scripts/install-skills.sh --skills <name> --agents <a,b>`
+4. `magpie library sync` (the script does this) and reload affected agents
 
-This keeps all Hermes instances in sync with the latest trigger definitions.
+The old `HERMES-SOUL.md` trigger table and `hermes-soul-merge.sh` were removed on 2026-12-20.
 
 ## Security
 
