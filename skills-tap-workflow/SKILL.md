@@ -14,20 +14,11 @@ triggers:
 
 # Skills Workflow (Magpie + Hwacc/skills)
 
-## Repo structure
+## Repo layout
 
-```
-Hwacc/skills/
-├── dev-conventions/
-├── infra-couchdb/
-├── infra-servers/
-├── skills-tap-workflow/
-├── vault-note/
-├── scripts/install-all.sh        # Magpie bootstrap (delegates to install-skills.sh)
-└── scripts/install-skills.sh     # choose skills + agents, install into Magpie Library
-```
+Each skill is a self-contained folder: `<skill-name>/SKILL.md` (frontmatter `name` matches the directory + `description`) plus any of its own `references/`, `scripts/`, `templates/`.
 
-Each skill is `<skill-name>/SKILL.md` with frontmatter `name` (matches directory) and `description`.
+Repo-level tooling lives outside skills: `install.sh` / `scripts/install-skills.sh` (Magpie installer), `scripts/check-skills-docs.sh` (doc drift check). The current skill inventory is the README table; do NOT keep a static directory listing here — run `./install.sh --list` for repo vs Library state.
 
 ## Source of truth and distribution
 
@@ -46,7 +37,7 @@ Each skill is `<skill-name>/SKILL.md` with frontmatter `name` (matches directory
    - Manual: edit a linked skill in place, or import via Magpie Library UI, or `magpie library skill take-over <name>`.
    - Assign agents: `magpie library skill agents <name> claude,copilot,cursor,dsh,grok,pi,zed`.
 5. `magpie library sync`; restart/reload affected agents (the script does this unless `--no-sync`).
-6. Commit and push to `Hwacc/skills`. After changing any repo file, update affected vault notes (search `skill_deps` or topic keywords) and refresh their `updated` frontmatter date.
+6. Run `bash scripts/check-skills-docs.sh` (README table, frontmatter name/description) then commit and push to `Hwacc/skills`; CI runs the same check. After changing any repo file, update affected vault notes (search `skill_deps` or topic keywords) and refresh their `updated` frontmatter date.
 7. Verify: `magpie library` shows the skill's assigned agents; each agent's `magpie-skills/SKILL.md` lists it.
 
 ## Bootstrap on another machine (Magpie)

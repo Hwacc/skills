@@ -27,6 +27,7 @@ Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, 
 | `infra-servers` | Home-lab server ops (sanitized; values in vault) |
 | `release-changelog` | AI-written grouped release notes for GitHub tags |
 | `skills-tap-workflow` | Repo maintenance + Magpie distribution workflow |
+| `task-ledger` | Cross-entry task ledger (`任务台账.md`) read/update rules |
 | `vault-note` | Obsidian vault reading/writing/search rules |
 
 ## Requirements
@@ -87,6 +88,19 @@ git add -A && git commit -m "..." && git push
 ```
 
 See `skills-tap-workflow/SKILL.md` for the full maintenance workflow.
+
+
+## Keeping docs in sync
+
+`scripts/check-skills-docs.sh` verifies that every skill folder is listed in the table above
+(and vice versa) and that each `SKILL.md` has a matching `name` + `description`.
+CI (`.github/workflows/check-skills.yml`) runs it on every push; run it locally before pushing:
+
+```bash
+bash scripts/check-skills-docs.sh
+```
+
+When adding or removing a skill, update the README table in the same commit; `skills-tap-workflow/SKILL.md` intentionally keeps no static skill list.
 
 ## Distribution notes
 
