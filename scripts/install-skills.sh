@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Install skills from this repo into the Magpie Library, then tick the chosen agents.
-# Usage:
+# Usage (from repo root: ./install.sh ...):
 #   bash scripts/install-skills.sh                              # interactive picker
 #   bash scripts/install-skills.sh --list                       # list repo skills + Library state
 #   bash scripts/install-skills.sh --all --agents pi,claude
@@ -25,7 +25,15 @@ if [ -z "$MAGPIE" ]; then
 fi
 
 usage() {
-  sed -n '2,9p' "$0" | sed 's/^# \{0,1\}//'
+  cat <<'USAGE'
+Install skills from this repo into the Magpie Library, then tick the chosen agents.
+Usage (from repo root: ./install.sh ...):
+  bash scripts/install-skills.sh                              # interactive picker
+  bash scripts/install-skills.sh --list                       # list repo skills + Library state
+  bash scripts/install-skills.sh --all --agents pi,claude
+  bash scripts/install-skills.sh --skills infra-servers,vault-note --agents pi
+Options: --skills a,b | --all | --agents a,b|all | --list | --no-sync | --dry-run | -h
+USAGE
 }
 
 ALL_SKILLS=()
