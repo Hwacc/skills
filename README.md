@@ -27,7 +27,7 @@ Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, 
 | `infra-servers` | Home-lab server ops (sanitized; values in vault) |
 | `release-changelog` | AI-written grouped release notes for GitHub tags |
 | `skills-tap-workflow` | Repo maintenance + Magpie distribution workflow |
-| `task-ledger` | Cross-entry task ledger (`任务台账.md`) read/update rules |
+| `task-ledger` | Cross-entry task ledger via tasks-service (API/CLI/MCP) |
 | `vault-note` | Obsidian vault reading/writing/search rules |
 
 ## Requirements
