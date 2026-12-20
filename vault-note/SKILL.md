@@ -96,7 +96,7 @@ Agent sets `stale_after` = **the note's `updated` date + the period below**:
 | Bug fix, pitfall record | omit | Historical record, never "expires" |
 | Tech research, solution analysis | +1 month | Tech stacks evolve |
 
-After writing a note, update MOC with `python <repo>/hermes-behavior/scripts/index.py` (script is in the Hwacc/skills repo clone).
+After writing a note, update MOC with `python <this skill folder>/scripts/index.py` (in a repo clone: `python <repo>/vault-note/scripts/index.py`).
 
 **MOC links must use the file name.** Obsidian resolves `[[...]]` by file name (or alias) — never by the H1 heading — so `index.py` links with the file name and keeps the H1 as display text (`[[file-name|H1 title]]`). Never hand-write a MOC link from a note's H1, and re-run `index.py` after renaming a note: a title-only link shows as an unresolved link and silently creates an empty note at that name, which LiveSync then propagates to every device.
 

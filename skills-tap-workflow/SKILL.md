@@ -19,7 +19,6 @@ triggers:
 ```
 Hwacc/skills/
 ├── dev-conventions/
-├── hermes-behavior/
 ├── infra-couchdb/
 ├── infra-servers/
 ├── skills-tap-workflow/

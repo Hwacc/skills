@@ -6,10 +6,14 @@ My personal cross-agent skills, distributed to every AI agent through the
 ```
 <skill-name>/SKILL.md      # one skill: frontmatter (name, description, triggers) + instructions
 <skill-name>/references/   # optional supporting docs
+<skill-name>/scripts/      # optional scripts used by that skill
+<skill-name>/templates/    # optional templates used by that skill
 install.sh                 # entry point: pick skills + agents, install into Magpie Library
 scripts/install-skills.sh  # the installer itself (install.sh forwards to it)
 scripts/install-all.sh     # same installer (legacy name kept as a convenience alias)
 ```
+
+Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, `scripts/`, `templates/`), so it can be distributed on its own with Magpie Library or `npx skills add --skill <name>`.
 
 ## Skills
 
@@ -18,7 +22,6 @@ scripts/install-all.sh     # same installer (legacy name kept as a convenience a
 | `cross-agent-skills` | How skills/instructions/MCP reach every agent via Magpie |
 | `cursor-agent` | Use Cursor CLI as a subagent |
 | `dev-conventions` | Universal security and coding conventions |
-| `hermes-behavior` | Legacy Hermes behavior rules (Hermes retired; kept for reference) |
 | `hermes-to-pi-migration` | Hermes → Pi migration playbook |
 | `infra-couchdb` | CouchDB / Obsidian LiveSync ops (sanitized; values in vault) |
 | `infra-servers` | Home-lab server ops (sanitized; values in vault) |
