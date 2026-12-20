@@ -37,6 +37,36 @@ def vault_path():
     return os.path.join(home, "Documents", "Obsidian Vault")
 
 
+
+def parse_frontmatter_fallback(text):
+    """Minimal YAML frontmatter parser (scalars, inline lists, block lists)."""
+    fm = {}
+    cur = None
+    for line in text.split("\n"):
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        if line.lstrip().startswith("- ") and cur is not None:
+            if not isinstance(fm.get(cur), list):
+                fm[cur] = []
+            fm[cur].append(line.lstrip()[2:].strip().strip('"\''))
+            continue
+        if ":" not in line:
+            continue
+        k, v = line.split(":", 1)
+        k = k.strip()
+        v = v.strip()
+        if v == "":
+            fm[k] = []
+            cur = k
+        else:
+            cur = None
+            if v.startswith("[") and v.endswith("]"):
+                fm[k] = [x.strip().strip('"\'') for x in v[1:-1].split(",") if x.strip()]
+            else:
+                fm[k] = v.strip('"\'')
+    return fm
+
+
 def parse_note(path):
     """Return {title, dir, tags, skill_deps, stale_after, updated, description}."""
     with open(path, encoding="utf-8", errors="ignore") as f:
@@ -45,15 +75,12 @@ def parse_note(path):
     if content.startswith("---"):
         end = content.find("---", 3)
         if end != -1:
+            raw_fm = content[3:end]
             try:
                 import yaml
-                fm = yaml.safe_load(content[3:end]) or {}
+                fm = yaml.safe_load(raw_fm) or {}
             except Exception:
-                for line in content[3:end].split("\n"):
-                    if ":" in line:
-                        k, v = line.split(":", 1)
-                        v = v.strip().strip("[]").replace(",", " ").split()
-                        fm[k.strip()] = v
+                fm = parse_frontmatter_fallback(raw_fm)
 
     # Title from first # heading
     title = os.path.splitext(os.path.basename(path))[0]
