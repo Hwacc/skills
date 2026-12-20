@@ -28,19 +28,27 @@ project release, debugging) already have notes — read them before touching any
 
 ## Concurrency — the user drives several agents at once
 
-Two agents (Windows Hermes, Mac Hermes, Cursor…) can edit the SAME note within minutes.
-A whole-file write silently discards the other side's work.
+Two agents can edit the SAME note within minutes. A whole-file write silently discards
+the other side's work.
 
-1. **Re-read the file immediately before writing** (`read_file`), even if you read it
-   minutes ago. Compare against what you last saw; if it changed, merge.
-2. **Prefer targeted `patch`** over `write_file`. Never rewrite a note wholesale to add
-   a section — anchor on a unique line and insert.
-3. When merging, **keep the other side's content**: add your findings as a new section
-   with a date and author marker (e.g. `## ✅ <结论>（2026-12-09 Mac agent 复核）`),
-   and mark superseded text `~~…~~ ❌ 已证伪` instead of deleting it.
-4. If a note is co-maintained, leave a one-line warning at the top:
+1. **Re-read the file immediately before writing**, even if you read it minutes ago.
+   Compare against what you last saw; if it changed, merge instead of overwriting.
+2. **Concurrent merge** (the other side changed the note since your read): keep their
+   content, merge additively (`patch`), and mark only the *conflicting* superseded points
+   `~~…~~ ❌ 已证伪` with a dated note. Do not delete their work.
+3. **Outdated current-state note** (nobody else is editing — the note is simply stale,
+   e.g. after a refactor/migration): **rewrite the body to the current state**. Keep the
+   old facts only in a short `## 历史（已废弃）` section or a separate historical note.
+   Do NOT stack date-stamped status banners on top while the old contradictory body stays.
+4. **Historical / pitfall / post-mortem notes**: do not rewrite the record; prepend at most
+   a one-line status banner and leave the body intact.
+5. **Status lines are state, not changelogs**: current state + date + key decision. Commit
+   hashes and step-by-step history belong in git or `任务台账.md`, not in the note.
+6. **Prefer targeted `patch`** for small additions; a full rewrite is justified when the
+   note's core facts changed — re-read first (rule 1) and keep valid frontmatter.
+7. If a note is co-maintained, leave a one-line warning at the top:
    `> ⚠️ 双端并发编辑：写前必须重读整个文件。`
-5. After writing, **verify by re-reading** the anchors you inserted (grep for them);
+8. After writing, **verify by re-reading** the anchors you inserted (grep for them);
    an overwrite looks like a successful write from the tool's side.
 
 ## Vault Path
