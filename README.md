@@ -25,6 +25,7 @@ Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, 
 | `hermes-to-pi-migration` | Hermes → Pi migration playbook |
 | `infra-couchdb` | CouchDB / Obsidian LiveSync ops (sanitized; values in vault) |
 | `infra-servers` | Home-lab server ops (sanitized; values in vault) |
+| `razer-design-guide` | Razer brand design system and style guide for Pencil design work |
 | `release-changelog` | AI-written grouped release notes for GitHub tags |
 | `skills-tap-workflow` | Repo maintenance + Magpie distribution workflow |
 | `task-ledger` | Cross-entry task ledger via tasks-service (API/CLI/MCP) |
