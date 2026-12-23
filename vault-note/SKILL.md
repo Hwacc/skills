@@ -59,6 +59,23 @@ Read from `OBSIDIAN_VAULT_PATH` env var. Default paths:
 
 Resolve the env var before passing to file tools — they don't expand shell variables.
 
+## Current vault, archive vault, and tidy artifacts
+
+- **Main vault** (`~/Documents/Obsidian Vault`): current, valid knowledge only. Read and
+  cite notes from here by default.
+- **Archive vault** (a separate Obsidian vault, `~/Documents/Obsidian Archive`, synced by
+  LiveSync on its own database): archived notes live in `归档/` (frontmatter
+  `status: archived` with `archived_at`/`archived_reason`, or `status: superseded` with
+  `superseded_by`), and `vault-tidy` output lives under `vault-tidy-reports/<YYYY-MM-DD>/`.
+  Do **not** read the archive vault as current knowledge. Open it only when the user
+  explicitly asks about history/“以前/旧方案”, and never treat its content as current fact.
+- Never add a `[[wikilink]]` from a main-vault note to an archived note; point to the
+  current canonical note instead.
+- `vault-tidy-reports/` (reports, proposals, applied logs) is not knowledge — do not cite it.
+- Optional note frontmatter for lifecycle: `status: active|archived|superseded` (default
+  active), `pinned: true` (never auto-edit), `archived_at`, `archived_reason`,
+  `superseded_by`.
+
 ## Operations
 
 **Always start with the MOC index.** Before reading or searching individual notes, read `MOC.md` first. It contains a curated index of all vault notes organized by topic — faster than full-text search.
