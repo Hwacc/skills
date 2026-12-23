@@ -19,7 +19,7 @@ The ledger lives in **tasks-service** (`https://tasks.raxium.cc`, SQLite on inte
 
 - **MCP** (Magpie server `tasks`): `tasks_list`, `tasks_get`, `tasks_create`, `tasks_update`, `tasks_comment`
 - **CLI**: `tasks` (Go binary; reads `TASKS_API_URL`, default `https://tasks.raxium.cc`; token from `TASKS_API_TOKEN`, or on macOS the Keychain service `tasks-api`)
-- **Windows**: `%USERPROFILE%\bin\tasks.exe` (on the user PATH); one-time setup `powershell -ExecutionPolicy Bypass -File %USERPROFILE%\bin\setup-tasks.ps1` saves `TASKS_API_TOKEN` as a user environment variable and registers the Magpie MCP server `tasks` (the binary does not read DPAPI files or the macOS Keychain)
+- **Windows**: `%USERPROFILE%\bin\tasks.exe` (on the user PATH); one-time setup `powershell -ExecutionPolicy Bypass -File "$env:USERPROFILE\bin\setup-tasks.ps1"` saves `TASKS_API_TOKEN` as a user environment variable and registers the Magpie MCP server `tasks` (the binary does not read DPAPI files or the macOS Keychain)
 - **Web UI**: `https://tasks.raxium.cc/` (Basic auth)
 - **REST API**: `https://tasks.raxium.cc/api/tasks` (Bearer token); source repo `github.com/Hwacc/tasks-service`
 
