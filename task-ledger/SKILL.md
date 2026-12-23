@@ -13,7 +13,7 @@ triggers:
 
 # Task Ledger (`tasks-service`)
 
-The ledger lives in **tasks-service** (`https://tasks.raxium.cc`, SQLite on internal-server), not in the Obsidian vault. The old vault `任务台账.md` is retired (archived outside the vault) — never read or edit it.
+The ledger lives in **tasks-service** (`https://tasks.raxium.cc`, SQLite on internal-server), not in the Obsidian vault.
 
 ## Access
 
