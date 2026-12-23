@@ -139,7 +139,11 @@ def build_moc(vault):
     misc_notes = []
 
     for root, dirs, files in os.walk(vault):
-        dirs[:] = [d for d in dirs if not d.startswith(".")]
+        at_vault_tidy = os.path.basename(root) == "vault-tidy"
+        dirs[:] = [
+            d for d in dirs
+            if not d.startswith(".") and not (at_vault_tidy and re.match(r"^\d{4}-\d{2}-\d{2}$", d))
+        ]
         for fname in files:
             if not fname.endswith(".md") or fname == "MOC.md":
                 continue
