@@ -25,7 +25,7 @@ Repo-level tooling lives outside skills: `install.sh` / `scripts/install-skills.
 - `~/workspace/skills` (GitHub `Hwacc/skills`) = versioned personal skill source.
 - Magpie Library (`~/.config/magpie/library/skills/`) = distribution to local agents, ticked per agent. With Skill Router on, each agent sees one `magpie-skills` entry listing its assigned skills.
 - Agent-native skill dirs (e.g. `~/.hermes/skills`, `~/.claude/skills`) = only that agent's private skills.
-- Shared instructions, MCP servers, and skills are all managed by `magpie library` (`magpie library`, `magpie library sync`).
+- Shared instructions, MCP servers, and skills are all managed by `magpie library` (`magpie library`, `magpie library sync`). Never hand-edit inside Magpie-managed blocks (`<!-- magpie:begin · written by magpie from its Library -->` ... `<!-- magpie:end -->`); use `magpie library instructions set` / the CLI and `magpie library sync`. After Library changes, reload or restart affected agents for instructions/MCP/skills to take effect.
 
 ## Update or add a skill
 
@@ -59,4 +59,4 @@ bash scripts/install-skills.sh --all --agents all --dry-run   # preview
 Pre-Magpie bootstrap scripts were removed on 2026-12-20; use Magpie on every machine.
 If a machine truly has no Magpie, install skills natively with
 `npx skills add git@github.com:Hwacc/skills.git -g` (SSH URL for a private repo).
-`npx skills add ~/workspace/skills --list` still validates SKILL.md discovery.
+`npx skills add ~/workspace/skills --list` still validates SKILL.md discovery. See `references/npx-skills-quirks.md` for per-agent install paths (e.g. Cursor needs a `~/.cursor/skills-cursor/` symlink bridge) and idempotency notes; see `references/github-cdn-caching.md` when bootstrap scripts fetch from `raw.githubusercontent.com` (Fastly cache can serve stale content — use the GitHub Contents API or a commit-specific URL).

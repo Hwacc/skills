@@ -19,7 +19,6 @@ Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, 
 
 | Skill | Purpose |
 |---|---|
-| `cross-agent-skills` | How skills/instructions/MCP reach every agent via Magpie |
 | `cursor-agent` | Use Cursor CLI as a subagent |
 | `dev-conventions` | Universal security and coding conventions |
 | `infra-couchdb` | CouchDB / Obsidian LiveSync ops (sanitized; values in vault) |
