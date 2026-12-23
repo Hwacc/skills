@@ -43,7 +43,7 @@ the other side's work.
 4. **Historical / pitfall / post-mortem notes**: do not rewrite the record; prepend at most
    a one-line status banner and leave the body intact.
 5. **Status lines are state, not changelogs**: current state + date + key decision. Commit
-   hashes and step-by-step history belong in git or `任务台账.md`, not in the note.
+   hashes and step-by-step history belong in git (or the task ledger via `task-ledger`), not in the note.
 6. **Prefer targeted `patch`** for small additions; a full rewrite is justified when the
    note's core facts changed — re-read first (rule 1) and keep valid frontmatter.
 7. If a note is co-maintained, leave a one-line warning at the top:
