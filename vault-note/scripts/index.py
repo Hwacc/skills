@@ -16,7 +16,7 @@ skill_deps: [vault-note]
 """
 
 CATEGORY_ORDER = ["基础设施", "同步与 Agent", "Skills 体系", "维护机制",
-                   "踩坑记录", "技术笔记", "项目", "远期规划"]
+                   "踩坑记录", "技术笔记", "项目", "vault-tidy", "远期规划"]
 
 # Map vault directories to MOC categories
 DIR_CATEGORY = {
@@ -24,6 +24,7 @@ DIR_CATEGORY = {
     "踩坑记录": "踩坑记录",
     "技术笔记": "技术笔记",
     "项目": "项目",
+    "vault-tidy": "vault-tidy",
 }
 
 def vault_path():
@@ -187,6 +188,7 @@ def build_moc(vault):
 | `踩坑记录/` | Bug、误报、配置陷阱 |
 | `技术笔记/` | 调研、学习、方案分析 |
 | `项目/` | 项目相关 |
+| `vault-tidy/` | 知识库整理自动化（vault-tidy）设计与报告 |
 
 > 自动生成于 {today} · `python index.py`
 """
