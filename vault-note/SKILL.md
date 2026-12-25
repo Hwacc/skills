@@ -12,19 +12,15 @@ triggers:
 
 Access the shared Obsidian vault for reading and writing knowledge notes.
 
-## Golden Rule — Check the vault BEFORE acting
+## Check the vault before acting
 
-**Before starting ANY non-trivial task, search the vault first.** The vault is your
-long-term memory across sessions and agents. Most recurring tasks (deploy, infra,
-project release, debugging) already have notes — read them before touching anything.
+Before a non-trivial task, read `MOC.md`, search the vault for the project, service, or
+domain, and follow what matching notes document. Recurring work (deploy, release, infra,
+debugging) usually has a note already.
 
-1. Read `MOC.md` to find the topic area
-2. `search_files` the vault for relevant keywords (project name, service, domain)
-3. Read matching notes, follow their documented steps
-4. Only then act
-
-> Skipping this is how you rebuild what's already documented, or use the wrong
-> build/command (e.g. `pnpm build` vs `pnpm build:staging`). When in doubt, search first.
+Use whatever file tools the agent has. `MOC.md` indexes every note by folder and is faster
+than full-text search; fall back to searching note contents or `*.md` file names. Open
+notes by the file names its links give. After writing, run `index.py` (see below).
 
 ## Concurrency — the user drives several agents at once
 
@@ -34,7 +30,7 @@ the other side's work.
 1. **Re-read the file immediately before writing**, even if you read it minutes ago.
    Compare against what you last saw; if it changed, merge instead of overwriting.
 2. **Concurrent merge** (the other side changed the note since your read): keep their
-   content, merge additively (`patch`), and mark only the *conflicting* superseded points
+   content, merge additively (targeted edit), and mark only the *conflicting* superseded points
    `~~…~~ ❌ 已证伪` with a dated note. Do not delete their work.
 3. **Outdated current-state note** (nobody else is editing — the note is simply stale,
    e.g. after a refactor/migration): **rewrite the body to the current state**. Keep the
@@ -44,7 +40,7 @@ the other side's work.
    a one-line status banner and leave the body intact.
 5. **Status lines are state, not changelogs**: current state + date + key decision. Commit
    hashes and step-by-step history belong in git (or the task ledger via `task-ledger`), not in the note.
-6. **Prefer targeted `patch`** for small additions; a full rewrite is justified when the
+6. **Prefer targeted edits** for small additions; a full rewrite is justified when the
    note's core facts changed — re-read first (rule 1) and keep valid frontmatter.
 7. If a note is co-maintained, leave a one-line warning at the top:
    `> ⚠️ 双端并发编辑：写前必须重读整个文件。`
@@ -75,15 +71,6 @@ Resolve the env var before passing to file tools — they don't expand shell var
 - Optional note frontmatter for lifecycle: `status: active|archived|superseded` (default
   active), `pinned: true` (never auto-edit), `archived_at`, `archived_reason`,
   `superseded_by`.
-
-## Operations
-
-**Always start with the MOC index.** Before reading or searching individual notes, read `MOC.md` first. It contains a curated index of all vault notes organized by topic — faster than full-text search.
-
-- **Read MOC**: `read_file` with vault path + `/MOC.md`
-- **Read note**: `read_file` with full path (from MOC wikilinks)
-- **Search**: `search_files` with `target: "content"` or `target: "files"` + `*.md` glob
-- **Write**: `write_file` with full path. After writing, update MOC.
 
 ## Directory Convention
 
@@ -129,7 +116,9 @@ After writing a note, update MOC with `python <this skill folder>/scripts/index.
 
 **MOC links must use the file name.** Obsidian resolves `[[...]]` by file name (or alias) — never by the H1 heading — so `index.py` links with the file name and keeps the H1 as display text (`[[file-name|H1 title]]`). Never hand-write a MOC link from a note's H1, and re-run `index.py` after renaming a note: a title-only link shows as an unresolved link and silently creates an empty note at that name, which LiveSync then propagates to every device.
 
-**MOC is generated, and it syncs.** Re-run `index.py` on the machine whose frontmatter you changed — a MOC regenerated elsewhere goes stale (⚠️ markers disagreeing with the notes, missing entries) and syncs back as if it were current. The vault is not under `git`: copy `MOC.md` aside and diff before/after, because regeneration rewrites the whole file.
+**MOC is generated, and it syncs.** Re-run `index.py` on the machine whose frontmatter you changed — a MOC regenerated elsewhere goes stale (⚠️ markers disagreeing with the notes, missing entries) and syncs back as if it were current. The vault is not under `git`, and regeneration rewrites the whole file: `index.py` saves the
+previous `MOC.md` outside the vault (it prints the path) so you can diff. Never put backups
+or other scratch files in the vault — LiveSync carries them to every device.
 
 ## Rules
 

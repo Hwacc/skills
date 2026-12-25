@@ -10,8 +10,10 @@ placeholder for the agent to fill in; a folder that no longer exists drops out.
 
 A subfolder of a section is a subsection. `<section>/<Name>.md` beside a `<Name>/`
 folder is that folder's overview and is listed first."""
-import os, re
+import os, re, shutil, tempfile
 from datetime import datetime
+
+KEEP_BACKUPS = 5
 
 MOC_HEADER = """---
 updated: {date}
@@ -244,15 +246,33 @@ def build_moc(vault):
     return moc
 
 
+def backup_moc(moc_path):
+    """Copy the current MOC.md to the system temp folder, never into the vault: LiveSync
+    would carry a backup to every device. Keeps the newest KEEP_BACKUPS."""
+    if not os.path.isfile(moc_path):
+        return None
+    folder = os.path.join(tempfile.gettempdir(), "vault-note-moc-backups")
+    os.makedirs(folder, exist_ok=True)
+    dest = os.path.join(folder, "MOC-" + datetime.now().strftime("%Y%m%d-%H%M%S") + ".md")
+    shutil.copy2(moc_path, dest)
+    old = sorted(f for f in os.listdir(folder) if f.startswith("MOC-") and f.endswith(".md"))
+    for f in old[:-KEEP_BACKUPS]:
+        os.remove(os.path.join(folder, f))
+    return dest
+
+
 if __name__ == "__main__":
     vault = vault_path()
     moc_content = build_moc(vault)
 
     output = os.path.join(vault, "MOC.md")
+    backup = backup_moc(output)
     with open(output, "w", encoding="utf-8") as f:
         f.write(moc_content)
 
     stale_count = moc_content.count("⚠️ ") - 1  # subtract header mention
     print(f"MOC.md generated ({stale_count} stale notes)")
+    if backup:
+        print(f"previous MOC.md saved to {backup}")
     if stale_count:
         print("Run with review to see which notes need attention.")
