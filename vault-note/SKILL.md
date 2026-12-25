@@ -22,6 +22,20 @@ Use whatever file tools the agent has. `MOC.md` indexes every note by folder and
 than full-text search; fall back to searching note contents or `*.md` file names. Open
 notes by the file names its links give. After writing, run `index.py` (see below).
 
+## Session start
+
+Read `MOC.md` and scan for ⚠️ markers. If any notes are marked stale, tell the user how
+many need review and ask before reviewing them. After a review, run `index.py` again.
+
+## After a discussion, a decision, or a skills-repo change
+
+- After a major discussion or decision, search the vault for notes on that topic. If the
+  facts changed, update those notes and tell the user which ones.
+- After changing the `Hwacc/skills` repo, search the vault for notes that mention the
+  changed skills, including `skill_deps`. Patch outdated sections and bump `updated`.
+  Add `skill_deps` when a note is missing it. Do not skip this: repo changes often make
+  related notes wrong.
+
 ## Concurrency — the user drives several agents at once
 
 Two agents can edit the SAME note within minutes. A whole-file write silently discards
