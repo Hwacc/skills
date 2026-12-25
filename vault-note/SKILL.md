@@ -25,16 +25,17 @@ notes by the file names its links give. After writing, run `index.py` (see below
 ## Session start
 
 Read `MOC.md` and scan for ⚠️ markers. If any notes are marked stale, tell the user how
-many need review and ask before reviewing them. After a review, run `index.py` again.
+many there are and name them. Do not start reviewing them unless the user asks. After a
+review the user asked for, run `index.py` again.
 
 ## After a discussion, a decision, or a skills-repo change
 
 - After a major discussion or decision, search the vault for notes on that topic. If the
-  facts changed, update those notes and tell the user which ones.
+  facts changed, tell the user which notes are now wrong. Update them only after the user
+  confirms.
 - After changing the `Hwacc/skills` repo, search the vault for notes that mention the
-  changed skills, including `skill_deps`. Patch outdated sections and bump `updated`.
-  Add `skill_deps` when a note is missing it. Do not skip this: repo changes often make
-  related notes wrong.
+  changed skills, including `skill_deps`. Tell the user which notes look outdated and
+  which are missing `skill_deps`. Patch them only after the user confirms.
 
 ## Concurrency — the user drives several agents at once
 
