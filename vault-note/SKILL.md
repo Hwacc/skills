@@ -22,11 +22,12 @@ Use whatever file tools the agent has. `MOC.md` indexes every note by folder and
 than full-text search; fall back to searching note contents or `*.md` file names. Open
 notes by the file names its links give. After writing, run `index.py` (see below).
 
-## Session start
+## When writing a note
 
-Read `MOC.md` and scan for ⚠️ markers. If any notes are marked stale, tell the user how
-many there are and name them. Do not start reviewing them unless the user asks. After a
-review the user asked for, run `index.py` again.
+After writing or updating a note and regenerating `MOC.md`, scan it for ⚠️ markers. If
+any notes are marked stale, tell the user how many there are and name them. Do not start
+reviewing them unless the user asks. After a review the user asked for, run `index.py`
+again.
 
 ## After a discussion, a decision, or a skills-repo change
 
