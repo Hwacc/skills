@@ -18,7 +18,7 @@ not that files are copied to Cursor's directory.
 Fix:
 ```bash
 ln -sf ~/.agents/skills/vault-note ~/.cursor/skills-cursor/vault-note
-ln -sf ~/.agents/skills/dev-conventions ~/.cursor/skills-cursor/dev-conventions
+ln -sf ~/.agents/skills/skills-tap-workflow ~/.cursor/skills-cursor/skills-tap-workflow
 ```
 
 `npx skills experimental_sync` does NOT bridge this gap — it only syncs from

@@ -14,7 +14,7 @@ A unified skill installer for 70+ AI coding agents (Claude Code, Codex, Cursor, 
 npx skills add git@github.com:owner/repo.git -g
 
 # Install specific skills per agent
-npx skills add git@github.com:owner/repo.git -g --skill vault-note --skill dev-conventions -a claude-code
+npx skills add git@github.com:owner/repo.git -g --skill vault-note --skill skills-tap-workflow -a claude-code
 
 # List skills without installing
 npx skills add owner/repo --list

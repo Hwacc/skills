@@ -14,6 +14,12 @@ triggers:
 
 # Skills Workflow (Magpie + Hwacc/skills)
 
+## Skill rules
+
+- Scripts must be cross-platform (macOS + Windows) and must not hardcode absolute paths.
+- Do not edit manually-authored skills unless the user asks.
+- Skills created by an agent include `created_by: agent` in the frontmatter.
+
 ## Repo layout
 
 Each skill is a self-contained folder: `<skill-name>/SKILL.md` (frontmatter `name` matches the directory + `description`) plus any of its own `references/`, `scripts/`, `templates/`.

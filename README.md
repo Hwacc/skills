@@ -20,7 +20,6 @@ Each skill folder is **self-contained** (`SKILL.md` plus its own `references/`, 
 | Skill | Purpose |
 |---|---|
 | `cursor-agent` | Use Cursor CLI as a subagent |
-| `dev-conventions` | Universal security and coding conventions |
 | `infra-couchdb` | CouchDB / Obsidian LiveSync ops (sanitized; values in vault) |
 | `infra-servers` | Home-lab server ops (sanitized; values in vault) |
 | `razer-design-guide` | Razer brand design system and style guide for Pencil design work |
