@@ -3,13 +3,13 @@
 Usage: python index.py  (run from repo root or anywhere)
 Reads OBSIDIAN_VAULT_PATH env var, falls back to ~/Documents/Obsidian Vault.
 
-Every top-level folder of the vault is a MOC section. The `分类目录` table in the
-existing MOC.md is the source of truth for section order and folder descriptions:
-edit a row there and the next run keeps it. A new folder is appended with a
-placeholder description; a folder that no longer exists drops out.
+Folders are free-form: every top-level folder is a MOC section, and the script names
+none of them. Section order and folder descriptions come from the `分类目录` table of
+the existing MOC.md, so editing a row there sticks. A new folder is appended with a
+placeholder for the agent to fill in; a folder that no longer exists drops out.
 
-Inside a section, a project folder is a subsection: `<section>/<Project>.md` is the
-project's overview, listed first, and `<section>/<Project>/**` are its notes."""
+A subfolder of a section is a subsection. `<section>/<Name>.md` beside a `<Name>/`
+folder is that folder's overview and is listed first."""
 import os, re
 from datetime import datetime
 
@@ -22,16 +22,6 @@ skill_deps: [vault-note]
 
 > 快速索引，wikilink 直达每篇笔记 · ⚠️ = 需审查
 """
-
-# Used only when MOC.md has no 分类目录 table yet.
-DEFAULT_DIRS = [
-    ("基础设施", "部署、架构、服务器、skills、同步"),
-    ("踩坑记录", "Bug、误报、配置陷阱"),
-    ("技术笔记", "调研、学习、方案分析"),
-    ("个人项目", "个人项目：一级放项目说明，同名子目录放细节"),
-    ("公司项目", "公司项目：一级放项目说明，同名子目录放细节"),
-    ("vault-tidy", "知识库整理自动化（vault-tidy）设计与报告"),
-]
 
 NO_DESC = "（待补充说明）"
 
@@ -107,7 +97,7 @@ def parse_note(path, vault):
         "title": title,
         "path": os.path.basename(path),
         "section": parts[0] if len(parts) > 1 else "",
-        # a note under <section>/<project>/... belongs to that project
+        # a note under <section>/<subfolder>/... belongs to that subfolder
         "project": parts[1] if len(parts) > 2 else "",
         "tags": fm.get("tags", []),
         "skill_deps": fm.get("skill_deps", []),
@@ -169,7 +159,7 @@ def by_stale_then_title(n):
 
 
 def render_section(items, project_dirs):
-    """A section's body: loose notes first, then one ### block per project folder."""
+    """A section's body: loose notes first, then one ### block per subfolder."""
     projects = {}
     loose = []
     for n in items:
@@ -219,7 +209,7 @@ def build_moc(vault):
         else:
             misc_notes.append(note)
 
-    table = read_dir_table(os.path.join(vault, "MOC.md")) or DEFAULT_DIRS
+    table = read_dir_table(os.path.join(vault, "MOC.md"))
     described = dict(table)
     order = [d for d, _ in table if d in sections]
     order += sorted((d for d in sections if d not in described), key=str.lower)

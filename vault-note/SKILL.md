@@ -87,23 +87,13 @@ Resolve the env var before passing to file tools — they don't expand shell var
 
 ## Directory Convention
 
-Read `MOC.md` → `分类目录` section for the current directory list and their purposes.
-This is the single source of truth — directories may change over time.
-Agent picks the best-matching directory based on note content.
+Folders are not fixed. `MOC.md` → `分类目录` lists the current top-level folders and what each
+holds. Put a note where its content fits; when nothing fits, create a folder (top-level or
+nested) and give it a one-line description in its `分类目录` row. `index.py` takes section order
+and descriptions from that table and names no folders itself.
 
-- Every top-level folder is a MOC section. To add, rename, or reorder a section, edit the
-  folder and its row in `分类目录`; `index.py` keeps that table's order and descriptions and
-  appends new folders with a placeholder. Never hard-code folder names in `index.py`.
-- **Projects** live under `个人项目/` or `公司项目/`:
-  - Personal = the user's own products and side projects. Company = work for the employer:
-    company repos and products, and the user's own tooling built for company workflows
-    (e.g. Jira automation). Outsourced client work goes in `外包/`.
-  - A project with more than one note: `<项目目录>/<Project>.md` is the overview (what it is,
-    repos, links to its notes, where current status lives) and `<项目目录>/<Project>/` holds the
-    detail notes. The overview's file name is the project name. A one-note project stays a
-    single file in the section.
-  - Renaming a note breaks `[[...]]` links: add the old name to `aliases` and update the
-    links that point to it. Moving a note keeps links working.
+Moving a note keeps `[[...]]` links working; renaming breaks them, so add the old name to
+`aliases` and update the links.
 
 ## Language Convention
 
