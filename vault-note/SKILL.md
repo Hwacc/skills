@@ -94,7 +94,7 @@ Every vault note MUST include:
 ```yaml
 ---
 tags: [topic1, topic2]
-skill_deps: [vault-note, ...]   # which skills this note depends on
+skill_deps: [skill-a, skill-b]   # skills this note documents or depends on; [] if none.
 stale_after: YYYY-MM-DD         # review after this date = updated + type period (below)
 created: YYYY-MM-DD
 updated: YYYY-MM-DD
@@ -108,8 +108,9 @@ Agent sets `stale_after` = **the note's `updated` date + the period below**:
 | Content type | stale_after | Rationale |
 |-------------|-------------|-----------|
 | Metrics, status, doc counts (CouchDB, etc.) | +2 weeks | Ops data changes fast |
+| Project status, plans, how-tos | +1 month | They drift as work moves |
 | Architecture design, server config | +6 months | Infrastructure is stable |
-| Bug fix, pitfall record | omit | Historical record, never "expires" |
+| Bug fix, pitfall record, archived note | omit | Historical record, never "expires" |
 | Tech research, solution analysis | +1 month | Tech stacks evolve |
 
 After writing a note, update MOC with `python <this skill folder>/scripts/index.py` (in a repo clone: `python <repo>/vault-note/scripts/index.py`).
